@@ -1,13 +1,19 @@
-"""Descarga series públicas de la SECMCA y las guarda en datos/."""
-import datetime, json, pathlib, time, urllib.request
+"""Descarga series mensuales públicas de la SECMCA y las guarda en datos/secmca.json."""
+import datetime, json, pathlib, sys, time, urllib.request
 
 BASE = 'https://secmca-api.secmca.org/simafir_api/ws/public/v1/'
-PAISES = 'NIC+CRI+GTM+HND+SLV+DOM'
-SALIDA = pathlib.Path('datos')
-SERIES = {  # archivo: (variable, unidad, frecuencia)
-    'inflacion': ('314', 'PT', 'M'),
-    'tasa_politica': ('170', 'PT', 'M'),
+PAISES = ['NIC', 'CRI', 'GTM', 'HND', 'SLV', 'DOM', 'PAN']
+DESDE = 2014
+ARCHIVO = pathlib.Path('datos/secmca.json')
+SERIES = {  # clave: (variable, unidad)
+    'imae': ('444', 'PT'),        # IMAE, variación interanual
+    'inflacion': ('314', 'PT'),   # IPC, variación interanual
+    'tasa': ('170', 'PT'),        # tasa de política monetaria
+    'remesas': ('110', 'USD'),    # ingreso mensual de remesas
+    'rin': ('109', 'USD'),        # reservas internacionales netas del banco central
+    'cambio': ('232', 'XDC_USD'), # tipo de cambio de compra, promedio del mes
 }
+hoy = datetime.date.today()
 
 def pedir(ruta):
     r = urllib.request.Request(BASE + ruta, headers={
@@ -21,19 +27,41 @@ def pedir(ruta):
             print(ruta, 'intento', i + 1, e)
             time.sleep(5)
 
-def guardar(nombre, d):
-    (SALIDA / nombre).write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
+def ordenar(crudo):
+    """Una lista de valores por país, un lugar por mes desde enero de DESDE."""
+    n = (hoy.year - DESDE) * 12 + hoy.month
+    series, meta = {}, {}
+    for s in crudo:
+        for o in s['observacion']:
+            m = o.get('metadata') or {}
+            aj, esc = m.get('ajusteEstacional', 'N'), m.get('escala')
+            info = f"{aj}|{esc}|{s.get('descripcion')}|{s.get('unidad')}"
+            meta.setdefault(s['pais'], {}).setdefault(info, 0)
+            meta[s['pais']][info] += 1
+            if aj != 'N' or s['pais'] not in PAISES or o.get('valor') is None:
+                continue
+            _, mes, anno = map(int, o['periodo'].split('-'))
+            i = (anno - DESDE) * 12 + mes - 1
+            if 0 <= i < n:
+                series.setdefault(s['pais'], [None] * n)[i] = round(float(o['valor']), 4)
+    return series, meta
 
-SALIDA.mkdir(exist_ok=True)
-hoy = datetime.date.today().strftime('%d-%m-%Y')
+previo = json.loads(ARCHIVO.read_text()) if ARCHIVO.exists() else {'series': {}, 'meta': {}}
+nuevo = {'desde': DESDE, 'series': {}, 'meta': {}}
 fallas = []
-cat = pedir('tema')
-if cat: guardar('catalogo.json', cat)
-else: fallas.append('catalogo')
-for nombre, (v, u, f) in SERIES.items():
-    d = pedir(f'obtenerDatos/porCriterio/{PAISES}/{v}/{u}/{f}?startPeriod=01-01-2015&endPeriod={hoy}&formato=json')
-    if d: guardar(nombre + '.json', d)
-    else: fallas.append(nombre)  # se conserva el archivo anterior
+for clave, (v, u) in SERIES.items():
+    d = pedir(f"obtenerDatos/porCriterio/{'+'.join(PAISES)}/{v}/{u}/M?startPeriod=01-01-{DESDE}&endPeriod={hoy:%d-%m-%Y}&formato=json")
+    try:
+        s, m = ordenar(d)
+        assert s
+    except Exception as e:  # si algo falla se conserva lo anterior
+        fallas.append(clave); print(clave, repr(e))
+        s, m = previo['series'].get(clave), previo['meta'].get(clave)
+    if s: nuevo['series'][clave], nuevo['meta'][clave] = s, m
     time.sleep(1)
 print('Fallas:', fallas or 'ninguna')
-if len(fallas) > len(SERIES): raise SystemExit(1)
+if {k: previo.get(k) for k in nuevo} != nuevo:
+    nuevo['actualizado'] = hoy.isoformat()
+    ARCHIVO.parent.mkdir(exist_ok=True)
+    ARCHIVO.write_text(json.dumps(nuevo, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+if len(fallas) == len(SERIES): sys.exit(1)
