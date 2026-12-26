@@ -59,6 +59,13 @@ for clave, (v, u) in SERIES.items():
         s, m = previo['series'].get(clave), previo['meta'].get(clave)
     if s: nuevo['series'][clave], nuevo['meta'][clave] = s, m
     time.sleep(1)
+# Historia larga de remesas para el modelo de Nicaragua (AAAA-MM: millones de dólares)
+d = pedir(f"obtenerDatos/porCriterio/NIC+HND+GTM+SLV/110/USD/M?startPeriod=01-01-2000&endPeriod={hoy:%d-%m-%Y}&formato=json")
+if d:
+    rem = {s['pais']: {f"{o['periodo'][6:]}-{o['periodo'][3:5]}": round(float(o['valor']), 4)
+                       for o in s['observacion'] if o.get('valor') is not None} for s in d}
+    if len(rem) == 4:
+        pathlib.Path('datos/remesas.json').write_text(json.dumps(rem, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 print('Fallas:', fallas or 'ninguna')
 if {k: previo.get(k) for k in nuevo} != nuevo:
     nuevo['actualizado'] = hoy.isoformat()
