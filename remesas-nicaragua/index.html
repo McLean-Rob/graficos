@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}:focus-visible{
 .nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:26px}.nav a{padding:10px 0;text-decoration:none}.nav a[aria-current]{font-weight:600;border-bottom:3px solid currentColor}
 </style>
 <header class="top"><div class="w">
-<nav class="nav" aria-label="Secciones"><a href="../">Centroamérica anual</a><a href="../mensual/">Centroamérica mensual</a><a href="../estados-unidos/">Estados Unidos</a><a href="./" aria-current=page>Remesas de Nicaragua</a><a href="https://robertomclean.wordpress.com/">Volver al blog</a></nav>
+<nav class="nav" aria-label="Secciones"><a href="../">Centroamérica anual</a><a href="../mensual/">Centroamérica mensual</a><a href="../estados-unidos/">Estados Unidos</a><a href="./" aria-current=page>Remesas de Nicaragua</a><a href="../publicaciones/">Publicaciones</a><a href="https://robertomclean.wordpress.com/">Volver al blog</a></nav>
 <h1 id="h1">Nowcast de las remesas de Nicaragua</h1>
 <p>El último dato mensual que muestra la SECMCA para Nicaragua es de abril de 2025. Esta página estima los meses que faltan con lo que sí se conoce de Honduras, Guatemala y El Salvador.</p>
 <div class="nums" id="nums"></div></div></header>
@@ -37,7 +37,7 @@ footer.w{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;paddi
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 .per{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px}.per button{border:0;background:none;padding:6px 0;font-size:14px;color:var(--soft)}.per button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
 .r{grid-template-columns:118px 1fr 74px}.r small{display:block;font-size:12px;font-weight:400;color:var(--soft)}.ctry button:disabled{opacity:.4;cursor:default}#t{min-height:28px}
-.box{margin-top:52px}.box h2,h2{font-size:28px}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}.two svg{display:block;width:100%;height:320px}.two text{font:13px Inter,sans-serif;fill:var(--soft)}#ch svg{height:400px}
+.box{margin-top:52px}.box h2,h2{font-size:28px}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}.two svg{display:block;width:100%;height:320px}.two text{font:13px Inter,sans-serif;fill:var(--soft)}#ch svg{height:400px}#rel text{font:13px Inter,sans-serif;fill:var(--soft)}
 .tabs{align-items:center}.tabs select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px}
 dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.txt p{max-width:68ch;margin:12px 0 0}
 .aviso{border-left:0;background:light-dark(#fdf0e6,#33210f);padding:16px 20px;border-radius:6px;margin:28px 0 0;max-width:80ch}
@@ -56,19 +56,24 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9
 <li>El monto de cada mes sale de otra regresión, que usa como regresores la tendencia proyectada, el factor estacional de Nicaragua y el factor irregular común de los tres vecinos.</li>
 <li>Las franjas vienen de los errores que el modelo habría cometido en el pasado, con predicción conformal. Los cuantiles condicionales son el pronóstico de cada período más los cuantiles de esos errores, y sobre ellos ajusté una t sesgada, como Adrian, Boyarchenko y Giannone en 2019.</li>
 <li>Impuse que la variación interanual no sea negativa. La estimación central nunca llegó a tocar ese límite, que solo recorta la cola izquierda de las densidades.</li></ol></section>
-<section class="box txt"><h2>Qué tan bien habría funcionado</h2><p id="pr"></p><p id="pr2"></p>
-<p>Las tendencias vecinas explican alrededor de <span id="r2"></span>% de la variación del crecimiento de la tendencia nicaragüense entre 2001 y 2025. La relación es débil porque Nicaragua tuvo su propio salto migratorio, de modo que las franjas importan tanto como la cifra central.</p>
-<p>Como referencia externa, Manuel Orozco, del Diálogo Interamericano, <a href="https://www.infobae.com/nicaragua/2026/12/23/un-millon-de-hogares-nicaraguenses-recibe-remesas-del-exterior-segun-una-investigacion-del-dialogo-interamericano/">estima 6,177 millones para 2025 y cerca de 6,600 millones para 2026</a>. El modelo no usa esas cifras.</p></section>
+<section class="box txt"><h2>Qué tan bien habría funcionado</h2><p id="pr"></p><p id="pr2"></p></section>
+<section class="box"><h2>Cuánto se mueven con Honduras, Guatemala y El Salvador</h2><p class="sub">Variación interanual del acumulado de doce meses, en porcentaje. La parte punteada de Nicaragua es la estimación.</p>
+<div id="ch2" style="position:relative"><svg id="rel" role="img" aria-label="Variación interanual del acumulado de doce meses de las remesas de Nicaragua y de la suma de Honduras, Guatemala y El Salvador" style="display:block;width:100%;height:340px"></svg></div>
+<div class="txt"><p>La relación existe y cambia mucho según la época. Fue muy alta en la crisis de 2008 y en la pandemia, cuando el choque llegó a todos al mismo tiempo desde Estados Unidos. En 2022 se rompió, porque las remesas de los vecinos ya se desaceleraban mientras la migración nicaragüense apenas empezaba a reflejarse en las suyas.</p>
+<p>Desde 2023 vuelve a ser clara, sobre todo si se permite que los vecinos se adelanten unos ocho meses. Ese adelanto descansa en un solo episodio, el del salto migratorio, así que conviene leerlo con cautela.</p></div>
+<div class="tw"><table><thead><tr><th scope="col">Período</th><th scope="col">Correlación</th><th scope="col">Honduras</th><th scope="col">Guatemala</th><th scope="col">El Salvador</th><th scope="col">Mejor adelanto de los vecinos</th></tr></thead><tbody id="tr"></tbody></table></div>
+<div class="txt"><p id="vent"></p></div></section>
 <section class="box"><h2>Estimación mes a mes</h2><div class="tw"><table><thead><tr><th scope="col">Mes</th><th scope="col">Millones de dólares</th><th scope="col">Franja de 50%</th><th scope="col">Franja de 90%</th><th scope="col">Variación interanual</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 </main>
-<footer class="w"><p>Datos de la <a href="https://www.secmca.org/">Secretaría Ejecutiva del Consejo Monetario Centroamericano</a>. Honduras llega a noviembre de 2026 y Guatemala y El Salvador a octubre, por lo que los últimos meses también prolongan sus tendencias. Cálculo del <span id="cal"></span>. El <a href="https://github.com/McLean-Rob/graficos/blob/main/modelos/nowcast_remesas.py">código está publicado</a>.</p><p>Elaborado para el <a href="https://robertomclean.wordpress.com/">blog de Roberto McLean</a>.</p></footer>
+<footer class="w"><p>Datos de la <a href="https://www.secmca.org/">Secretaría Ejecutiva del Consejo Monetario Centroamericano</a>. Honduras llega a noviembre de 2026 y Guatemala y El Salvador a octubre, por lo que los últimos meses también prolongan sus tendencias. Cálculo del <span id="cal"></span>. El <a href="https://github.com/McLean-Rob/graficos/blob/main/modelos/nowcast_remesas.py">código está publicado</a>.</p><p>Modelo y cálculos de Roberto McLean, Economista Senior de COPADES, para su <a href="https://robertomclean.wordpress.com/">blog</a>.</p></footer>
 <script>{
 const $=i=>document.getElementById(i),MES='ene feb mar abr may jun jul ago sep oct nov dic'.split(' '),MESL='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
 const F=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),P=v=>F(v,1)+'%',ms=s=>MES[+s.slice(5)-1]+' '+s.slice(0,4),ml=s=>MESL[+s.slice(5)-1]+' de '+s.slice(0,4);
-let D,vista='monto',den='2026',hov=null;
+let Q=null,D,vista='monto',den='2026',hov=null;
 function serie(){const H=D.historia,[y0,m0]=H.desde.split('-').map(Number),lab=H.v.map((_,i)=>{const k=m0-1+i;return (y0+Math.floor(k/12))+'-'+String(k%12+1).padStart(2,'0')});
  const n=H.v.length;if(vista=='monto')return{lab:[...lab,...D.meses],h:H.v,t:[...H.t,...D.tendencia],p:D.punto,b:D.bandas,n};
  const y=H.v.map((v,i)=>i<12?null:(v/H.v[i-12]-1)*100);return{lab:[...lab,...D.meses].slice(12),h:y.slice(12),t:null,p:D.meses.map(m=>D.dens[m].punto),b:D.meses.map(m=>D.dens[m].q),n:n-12}}
+const sg=v=>(v<0?'\u2212':'')+Math.abs(v).toFixed(2);
 const nice=(lo,hi)=>{const p=10**Math.floor(Math.log10((hi-lo)/5)),st=[1,2,5,10].map(m=>m*p).find(s=>(hi-lo)/s<=6);return[Math.floor(lo/st)*st,Math.ceil(hi/st)*st,st]};
 function draw(){const S=serie(),pct=vista!='monto',W=$('svg').clientWidth||600,H=400,nar=W<520,L=pct?42:50,R=14,T=14,B=30,N=S.lab.length;
  const top=Math.max(...S.h.filter(v=>v!=null),...S.b.map(b=>pct?b[3]*1.25:b[4])),[lo,hi,st]=nice(Math.min(0,...S.h.filter(v=>v!=null)),Math.min(top,pct?70:1e9)),x=i=>L+i/(N-1)*(W-L-R),y=v=>T+(hi-Math.min(v,hi))/(hi-lo)*(H-T-B);let s='';
@@ -96,6 +101,15 @@ function pdf(){const e=D.dens[den],W=$('pdf').clientWidth||500,H=320,T=26,B=46,L
  $('qs').innerHTML=[['Escenario adverso, percentil 5',e.q[0]],['Percentil 25',e.q[1]],['Mediana',e.q[2]],['Percentil 75',e.q[3]],['Escenario favorable, percentil 95',e.q[4]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${P(b)}</dd></div>`).join('');
  $('dn').textContent=`Para ${n} la estimación central del modelo es ${P(e.punto)}. Antes de imponer que la variación no sea negativa, la densidad le daba ${P(e.neg)} de probabilidad a una caída.`;
  document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==den));$('mes').value=den.length>4?den:''}
+function rel(){if(!Q)return;const W=$('rel').clientWidth||600,H=340,nar=W<520,L=42,R=nar?14:132,T=14,B=30,N=Q.vec.length,[y0]=Q.desde.split('-').map(Number),all=[...Q.vec,...Q.nic,...Q.est].filter(v=>v!=null),[lo,hi,st]=nice(Math.min(0,...all),Math.max(...all)),x=i=>L+i/(N-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let s='';
+ for(let v=lo;v<=hi+st/9;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v==0?'stroke-width="2"':''}/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+ for(let i=0;i<N;i+=nar?36:24)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${y0+i/12}</text>`;
+ const ln=(a,st)=>{let d='';a.forEach((v,i)=>{if(v!=null)d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)});return `<path d="${d}" fill="none" stroke-linejoin="round" ${st}/>`},u=Q.nic.findLastIndex(v=>v!=null),e=Q.est.slice();e[u]=Q.nic[u];
+ s+=ln(Q.vec,'stroke="var(--rest)" stroke-width="2.5"')+ln(Q.nic,'stroke="var(--hot)" stroke-width="3"')+ln(e,'stroke="var(--hot)" stroke-width="3" stroke-dasharray="3 5"');
+ if(nar)s+=`<text x="${L+6}" y="${T+14}" style="fill:var(--hot);font-weight:600">Nicaragua</text><text x="${L+6}" y="${T+32}">Los tres vecinos</text>`;else{const a=y(Q.est[N-1]),b=y(Q.vec[N-1]);s+=`<text x="${W-R+8}" y="${Math.min(a,b-18)+4}" style="fill:var(--hot);font-weight:600">Nicaragua</text><text x="${W-R+8}" y="${b+4}">Los tres vecinos</text>`}
+ $('rel').innerHTML=s}
+fetch('relacion.json').then(r=>r.json()).then(q=>{Q=q;$('tr').innerHTML=q.tabla.map((t,i)=>`<tr><th scope="row">${i==q.tabla.length-1?'Todo el período, ':''}${ms(t.desde)} a ${ms(t.hasta)}</th><td><b>${sg(t.c)}</b></td>${t.paises.map(v=>`<td>${sg(v)}</td>`).join('')}<td>${t.k?t.k+(t.k==1?' mes, ':' meses, ')+sg(t.ck):'ninguno'}</td></tr>`).join('');
+ const m=q.rmse;$('vent').textContent=`También probé qué ventana pronostica mejor, con fechas de partida entre enero de 2024 y marzo de 2025. El modelo de esta página, que usa toda la historia, tuvo un error de ${F(m.publicado,1)}% en el acumulado de doce meses. Una regresión estimada solo desde 2022 falló por ${F(m['2022'],1)}% y una desde 2023 por ${F(m['2023'],1)}%, casi lo mismo que suponer que nada cambia. La correlación reciente es alta, pero con tan pocos meses el modelo aprende el salto de 2023 como si fuera a repetirse, y por eso mantuve la historia completa.`;rel()});
 $('vis').onclick=e=>{const b=e.target.closest('button');if(b){vista=b.dataset.v;hov=null;draw()}};
 $('dbt').onclick=e=>{const b=e.target.closest('button');if(b){den=b.dataset.d;pdf()}};$('mes').onchange=e=>{if(e.target.value){den=e.target.value;pdf()}};
 const mv=e=>{const r=$('svg').getBoundingClientRect(),i=Math.max(0,Math.min(draw.N-1,Math.round((e.clientX-r.left-draw.a)/(draw.b-draw.a)*(draw.N-1))));if(i!==hov){hov=i;draw()}};
@@ -106,7 +120,7 @@ fetch('datos.json').then(r=>r.json()).then(d=>{D=d;const t=d.total,g=d.diag;
  $('tb').innerHTML=d.meses.map((m,i)=>`<tr><th scope="row">${ms(m)}</th><td>${F(d.punto[i],1)}</td><td>${F(d.bandas[i][1])} a ${F(d.bandas[i][3])}</td><td>${F(d.bandas[i][0])} a ${F(d.bandas[i][4])}</td><td>${P(d.dens[m].punto)}</td></tr>`).join('');
  $('pr').textContent=`Repetí el ejercicio desde ${g.origenes} fechas pasadas, entre ${ml(g.desde)} y ${ml(g.hasta)}, ocultando cada vez los 20 meses siguientes de Nicaragua. El error absoluto mediano fue de ${F(g.medabs,1)}%, frente a ${F(g.medabs_inercia,1)}% de una regla simple que prolonga el último crecimiento anual. La raíz del error cuadrático medio fue de ${F(g.rmse,1)}% y ${F(g.rmse_inercia,1)}%, en ese orden.`;
  $('pr2').textContent=`Las franjas de 90%, calculadas solo con lo que se sabía en cada fecha, contuvieron el dato real ${F(g.cob90)}% de las veces. Antes de mayo de 2020 lo hicieron ${F(g.cob90_previa)}% y después apenas ${F(g.cob90_reciente)}%, porque ningún modelo de este tipo anticipaba el salto migratorio de 2022 y 2023. Las franjas actuales ya incorporan esos errores y por eso son tan amplias hacia arriba.`;
- $('r2').textContent=F(g.r2*100);$('cal').textContent=new Date(d.calculado+'T12:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+ $('cal').textContent=new Date(d.calculado+'T12:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
  draw();pdf();const v=$('svg');v.onpointermove=mv;v.onpointerdown=mv;v.onpointerleave=e=>{if(e.pointerType=='mouse'){hov=null;draw()}};
- let w0=v.clientWidth;new ResizeObserver(()=>{if(v.clientWidth!=w0){w0=v.clientWidth;draw();pdf()}}).observe(v)}).catch(()=>{$('t').textContent='No se pudo cargar la estimación'});
+ let w0=v.clientWidth;new ResizeObserver(()=>{if(v.clientWidth!=w0){w0=v.clientWidth;draw();pdf();rel()}}).observe(v)}).catch(()=>{$('t').textContent='No se pudo cargar la estimación'});
 }</script></body></html>
